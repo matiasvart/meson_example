@@ -1,6 +1,8 @@
 project('barca_is_better_than_real', 'c', 'fortran')
 
-py = import('python').find_installation()
+py = import('python').find_installation(
+  run_command('which', 'python3', check: true).stdout().strip()
+)
 fc = meson.get_compiler('fortran')
 
 # --------------------------------------------------------------------
